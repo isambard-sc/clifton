@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## Unreleased
 
+## [0.4.0] - 2026-12-01
+
 ### Added
 
 - Improved the CLI's getting-started output so new users are guided through the first steps more clearly.
@@ -88,6 +90,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 - Initial release
 
+[0.4.0]: https://github.com/isambard-sc/clifton/releases/tag/0.4.0
 [0.3.0]: https://github.com/isambard-sc/clifton/releases/tag/0.3.0
 [0.2.0]: https://github.com/isambard-sc/clifton/releases/tag/0.2.0
 [0.1.4]: https://github.com/isambard-sc/clifton/releases/tag/0.1.4
