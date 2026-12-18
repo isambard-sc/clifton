@@ -9,10 +9,6 @@ on:
       - master
   pull_request:
   workflow_call:
-    inputs:
-      ref:
-        type: string
-        default: ''
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
@@ -28,7 +24,6 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v6
         with:
-          ref: ${{ inputs.ref }}
           persist-credentials: false
       - name: Install reuse
         run: |
@@ -42,7 +37,6 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v6
         with:
-          ref: ${{ inputs.ref }}
           persist-credentials: false
       - name: Install kacl
         run: |
@@ -84,7 +78,6 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v6
         with:
-          ref: ${{ inputs.ref }}
           fetch-depth: 0  # This is needed so that git-describe works properly to set the version
           persist-credentials: false
       - name: install MUSL

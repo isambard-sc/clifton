@@ -42,8 +42,6 @@ jobs:
     name: Check
     needs: check-inputs
     uses: ./.github/workflows/check.yml
-    with:
-      ref: "${{ github.sha }}"
     permissions:
       contents: read
 
