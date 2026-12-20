@@ -490,7 +490,18 @@ fn ssh_config_write(
     f: CertificateConfigCache,
 ) -> Result<()> {
     let main_ssh_config_path = shellexpand::path::tilde(main_ssh_config_path);
-    let current_main_config = std::fs::read_to_string(&main_ssh_config_path).unwrap_or_default();
+    let current_main_config = match std::fs::read_to_string(&main_ssh_config_path) {
+        Ok(config) => config,
+        Err(err) if err.kind() == std::io::ErrorKind::NotFound => String::new(),
+        Err(err) => {
+            return Err(err).with_context(|| {
+                format!(
+                    "Could not read main SSH config file `{}`.",
+                    main_ssh_config_path.display()
+                )
+            });
+        }
+    };
     let clifton_ssh_config_path = main_ssh_config_path.with_file_name("config_clifton");
     let include_line = format!("Include \"{}\"\n", clifton_ssh_config_path.display());
     if !current_main_config.contains(&include_line) {
@@ -584,6 +595,26 @@ mod tests {
         ));
         std::fs::create_dir(&dir).expect("Could not create test temporary directory.");
         dir
+    }
+
+    #[rstest::rstest]
+    fn preserve_unreadable_ssh_config(temp_dir: std::path::PathBuf) -> Result<()> {
+        let path = temp_dir.join("config");
+        // A non-UTF-8 comment makes read_to_string fail even when we can write.
+        let original = b"# Caf\xe9\nHost personal\n    HostName example.org\n";
+        std::fs::write(&path, original)?;
+        let cache = serde_json::from_value(json!({
+            "resources": {},
+            "associations": {"Resources": {}},
+            "user": "nobody@example.org",
+            "identity": "id_ed25519",
+        }))?;
+
+        let result = ssh_config_write(&path, &"Host test\n".to_string(), cache);
+        assert_eq!(std::fs::read(&path)?, original);
+        assert!(result.is_err());
+        assert!(!temp_dir.join("config_clifton").exists());
+        Ok(())
     }
 
     #[test]
