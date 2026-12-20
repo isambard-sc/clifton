@@ -103,11 +103,12 @@ To install Clifton choose your operating system from the tabs below:
 
       .. code:: pwsh-session
 
-         > winget install clifton
+         > winget install --id clifton.clifton --exact
 
-      You will then need to close and reopen the terminal window before you can run any ``clifton`` commands.
+      Close and reopen the terminal window.
+      The package ID is ``clifton.clifton``, but the command to run is ``clifton``.
 
-      To update clifton, run ``winget upgrade clifton``.
+      To update Clifton, run ``winget upgrade --id clifton.clifton --exact``.
 
       If WinGet is not available then you can download the file manually using
 
